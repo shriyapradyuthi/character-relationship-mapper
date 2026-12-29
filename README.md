@@ -88,7 +88,8 @@ The workspace is stored under `mythos-workspace-v1` in the browser's Local Stora
 
 ## Screenshots
 
-Screenshots can be added here after running the app locally. The repository does not include fabricated screenshots.
+<img width="1918" height="1002" alt="image" src="https://github.com/user-attachments/assets/8e621a4e-5803-4344-b088-2b85871822f3" />
+
 
 ## Known limitations
 
