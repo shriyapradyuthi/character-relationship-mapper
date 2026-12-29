@@ -1,0 +1,4 @@
+import {STORAGE_KEY,blankWorkspace,normalizeWorkspace} from './model.js';
+export function loadWorkspace(){try{const raw=localStorage.getItem(STORAGE_KEY);return raw?normalizeWorkspace(JSON.parse(raw)):blankWorkspace();}catch(error){console.error('Unable to restore workspace',error);return blankWorkspace();}}
+export function saveWorkspace(data){try{const next={...data,updatedAt:new Date().toISOString()};localStorage.setItem(STORAGE_KEY,JSON.stringify(next));return {ok:true};}catch(error){return {ok:false,error:error?.name==='QuotaExceededError'?'Browser storage is full. Export a backup and remove large images.':error.message};}}
+export function storageUsage(){try{let bytes=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);bytes+=(k.length+(localStorage.getItem(k)||'').length)*2;}return bytes;}catch{return 0;}}
